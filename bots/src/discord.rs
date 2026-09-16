@@ -3,10 +3,12 @@ use log::{error, info};
 use serenity::async_trait;
 use serenity::model::prelude::*;
 use serenity::prelude::*;
-use std::sync::OnceLock;
+use std::sync::{Arc, LazyLock};
+use tokio::sync::RwLock;
 use tokio::sync::mpsc::UnboundedSender;
 
-static DISCORD_CONTEXT: OnceLock<Context> = OnceLock::new();
+static DISCORD_CONTEXT: LazyLock<Arc<RwLock<Option<Context>>>> =
+    LazyLock::new(|| Arc::new(RwLock::new(None)));
 
 struct Comm;
 
@@ -53,7 +55,9 @@ struct Handler;
 #[async_trait]
 impl EventHandler for Handler {
     async fn ready(&self, ctx: Context, ready: Ready) {
-        DISCORD_CONTEXT.set(ctx).unwrap();
+        let mut write = DISCORD_CONTEXT.write().await;
+        write.replace(ctx);
+
         info!("Discord bot {} is online", ready.user.name);
     }
 
@@ -115,7 +119,9 @@ pub async fn user_in_discord(
     guild_id_string: &Option<String>,
     guild_name: &Option<String>,
 ) -> Result<(bool, Option<i64>)> {
-    let ctx = DISCORD_CONTEXT.get().unwrap();
+    let read = DISCORD_CONTEXT.read().await;
+
+    let ctx = read.as_ref().unwrap();
 
     let guild_id = if let Some(id) = guild_id_string {
         id.parse::<u64>()?
@@ -171,7 +177,9 @@ pub async fn check_user_in_reactions(
     channel_id: u64,
     message_id: u64,
 ) -> Result<bool> {
-    let ctx = DISCORD_CONTEXT.get().unwrap();
+    let read = DISCORD_CONTEXT.read().await;
+
+    let ctx = read.as_ref().unwrap();
 
     let ch_id = ChannelId::new(channel_id);
     let m_id = MessageId::new(message_id);
