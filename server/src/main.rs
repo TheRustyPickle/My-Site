@@ -60,6 +60,7 @@ async fn main() -> std::io::Result<()> {
         .filter_level(LevelFilter::Info)
         .filter_module("tracing::span", LevelFilter::Off)
         .filter_module("serenity", LevelFilter::Off)
+        .filter_module("teloxide", LevelFilter::Off)
         .init();
 
     let conf = get_configuration(None).unwrap();

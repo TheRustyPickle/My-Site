@@ -10,10 +10,10 @@ log.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 vial-shared.workspace = true
+shared.workspace = true
 
-octocrab = { version = "0.54.0", optional = true }
-reqwest = { version = "0.13.4", features = ["json"], optional = true }
-shared = { path = "../shared" }
+octocrab = { version = "0.55.6", optional = true }
+reqwest = { version = "0.13.5", features = ["json"], optional = true }
 
 [features]
 hydrate = ["leptos/hydrate"]

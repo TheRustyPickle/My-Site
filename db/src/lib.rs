@@ -1,6 +1,8 @@
 pub mod models;
 mod schema;
 
+use std::sync::Arc;
+
 use diesel::ConnectionError;
 use diesel::ConnectionResult;
 use diesel_async::AsyncPgConnection;
@@ -42,7 +44,12 @@ fn establish_connection(config: &str) -> BoxFuture<'_, ConnectionResult<AsyncPgC
         let cert = CertificateDer::from_pem_slice(CERT).unwrap();
 
         root_store.add(cert).unwrap();
-        let rustls_config = ClientConfig::builder()
+
+        let provider = Arc::new(rustls::crypto::aws_lc_rs::default_provider());
+
+        let rustls_config = ClientConfig::builder_with_provider(provider)
+            .with_safe_default_protocol_versions()
+            .expect("Failed to set default TLS protocol versions")
             .with_root_certificates(root_store)
             .with_no_client_auth();
 

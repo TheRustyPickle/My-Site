@@ -15,7 +15,7 @@ tokio.workspace = true
 ulid.workspace = true
 
 diesel-derive-enum = { version = "3.0.0-beta.1", features = ["postgres"] }
-futures-util = "0.3.33"
-rustls = { version = "0.23.42", features = ["ring"] }
-tokio-postgres = "0.7.18"
+futures-util = "0.3.34"
+rustls = { version = "0.23.49", features = ["ring"] }
+tokio-postgres = "0.7.19"
 tokio-postgres-rustls = "0.14.0"

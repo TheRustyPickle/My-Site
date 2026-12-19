@@ -7,6 +7,6 @@ edition = "2024"
 anyhow.workspace = true
 tokio.workspace = true
 
-log = "0.4.33"
+log = "0.4.35"
 serenity = "0.12.5"
 teloxide = { version = "0.17.0", default-features = false, features = ["rustls"] }
