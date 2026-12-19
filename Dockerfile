@@ -18,10 +18,10 @@ RUN apt-get update -y \
   && apt-get clean -y \
   && rm -rf /var/lib/apt/lists/*
 
-RUN wget https://github.com/WebAssembly/binaryen/releases/download/version_131/binaryen-version_131-x86_64-linux.tar.gz \
-    && tar -xvzf binaryen-version_131-x86_64-linux.tar.gz \
-    && cp binaryen-version_131/bin/wasm-opt /usr/local/bin/ \
-    && rm -rf binaryen-version_131*
+RUN wget https://github.com/WebAssembly/binaryen/releases/download/version_134/binaryen-version_134-x86_64-linux.tar.gz \
+    && tar -xvzf binaryen-version_134-x86_64-linux.tar.gz \
+    && cp binaryen-version_134/bin/wasm-opt /usr/local/bin/ \
+    && rm -rf binaryen-version_134*
 
 RUN rustup target add wasm32-unknown-unknown
 RUN curl --proto '=https' --tlsv1.2 -LsSf https://github.com/leptos-rs/cargo-leptos/releases/download/v0.3.7/cargo-leptos-installer.sh | sh
