@@ -552,7 +552,6 @@ fn get_project_list() -> Vec<Project> {
         content: ContentProject::Talon,
         demo_link: None,
         images: Some(vec![
-            String::from("/assets/talon.png"),
             String::from("/assets/talon_1.png"),
             String::from("/assets/talon_2.png"),
             String::from("/assets/talon_3.png"),
